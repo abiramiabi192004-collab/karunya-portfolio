@@ -291,7 +291,7 @@ function initModal() {
 
     if (viewCertificateBtn) {
         viewCertificateBtn.addEventListener('click', () => {
-            openModal('assets/certificate.png');
+            openModal('assets/certificate.jpg?v=2');
         });
     }
 
