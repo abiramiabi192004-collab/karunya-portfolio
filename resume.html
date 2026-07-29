@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | V. Karunya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --text-muted: #555555;
+            --primary: #0A192F;
+            --accent: #0077B6;
+            --border-color: #dddddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .resume-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            border-top: 6px solid var(--primary);
+        }
+
+        /* Top control bar */
+        .controls {
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-action:hover {
+            background-color: var(--accent);
+        }
+
+        .btn-back {
+            background-color: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-back:hover {
+            background-color: rgba(10, 25, 47, 0.05);
+        }
+
+        /* Resume Content styling */
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px 25px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent);
+        }
+
+        .contact-info i {
+            color: var(--accent);
+            margin-right: 5px;
+        }
+
+        /* Section structure */
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        /* Skills grid */
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .skills-list strong {
+            min-width: 200px;
+            display: inline-block;
+            color: var(--primary);
+        }
+
+        .skills-list span {
+            color: var(--text-muted);
+        }
+
+        /* Experience and Education entries */
+        .entry {
+            margin-bottom: 20px;
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .entry-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .entry-subtitle {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .entry-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .entry ul {
+            margin-left: 20px;
+            margin-top: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .entry li {
+            margin-bottom: 5px;
+        }
+
+        /* Projects list */
+        .project-item {
+            margin-bottom: 15px;
+        }
+
+        .project-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+            }
+
+            .resume-container {
+                box-shadow: none;
+                padding: 0;
+                border-top: none;
+            }
+
+            .controls {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <a href="index.html" class="btn-action btn-back">
+            <i class="fa-solid fa-arrow-left"></i> Back to Website
+        </a>
+        <button class="btn-action" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print / Save PDF
+        </button>
+    </div>
+
+    <div class="resume-container">
+        <header>
+            <h1>V. Karunya</h1>
+            <div class="title">B.E. Geoinformatics Student | GIS | Remote Sensing | GPS & Spatial Data Analysis</div>
+            <div class="contact-info">
+                <span><i class="fa-solid fa-phone"></i> +91 6384321657</span>
+                <span><i class="fa-solid fa-envelope"></i> <a href="mailto:shruthiv201@gmail.com">shruthiv201@gmail.com</a></span>
+                <span><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/shruthi-v-0279a2340" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></span>
+                <span><i class="fa-solid fa-location-dot"></i> Thiruvannamalai</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>Professional Summary</h2>
+            <p>
+                B.E. Geoinformatics student with a strong foundation in GIS, Remote Sensing, GPS and spatial data analysis. Skilled in QGIS, AutoCAD, Python, digital land surveying and mapping with good analytical and teamwork skills.
+            </p>
+        </section>
+
+        <section>
+            <h2>Technical Skills</h2>
+            <ul class="skills-list">
+                <li><strong>QGIS</strong> <span>- Spatial mapping and analysis.</span></li>
+                <li><strong>Remote Sensing</strong> <span>- Satellite image interpretation.</span></li>
+                <li><strong>GPS & GNSS</strong> <span>- Location data collection and mapping.</span></li>
+                <li><strong>AutoCAD</strong> <span>- Technical drawings and survey maps.</span></li>
+                <li><strong>Python</strong> <span>- Scripting and data analysis.</span></li>
+                <li><strong>Digital Land Surveying</strong> <span>- Field surveying and measurements.</span></li>
+                <li><strong>Spatial Data Analysis</strong> <span>- Spatial data processing and visualization.</span></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Internship</h2>
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Digital Land Surveying Intern</span>
+                    <span class="entry-date">March 2026</span>
+                </div>
+                <div class="entry-subtitle">Dhyanalinga Surveyors, Coimbatore, Tamil Nadu</div>
+                <p style="margin-top: 8px;">
+                    Completed a 6-day internship in digital land surveying, where I gained practical exposure to field surveying techniques and geospatial data collection.
+                </p>
+                <ul>
+                    <li>Assisted in survey operations and site measurement procedures.</li>
+                    <li>Supported data organization for spatial analysis.</li>
+                    <li>Developed a foundational understanding of surveying workflows and geospatial technologies in a professional environment.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Projects</h2>
+            <div class="project-item">
+                <div class="project-name">Air Pollution – New Delhi</div>
+                <p>Analyzing air pollution patterns and trends using geospatial techniques and satellite/environmental datasets.</p>
+            </div>
+            <div class="project-item">
+                <div class="project-name">Automatic Water System</div>
+                <p>Efficient water resource management system through automated monitoring grids and IoT concepts.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Education</h2>
+            <div class="entry">
+                <div class="entry-header">
+                    <span class="entry-title">Park College of Engineering and Technology, Coimbatore</span>
+                    <span class="entry-date">2024 – 2028</span>
+                </div>
+                <div class="entry-subtitle">Bachelor of Engineering in Geoinformatics</div>
+                <p style="margin-top: 8px;">
+                    <strong>Current Year:</strong> III (Third Year)<br>
+                    <strong>Academic Score:</strong> CGPA: 8.12
+                </p>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
